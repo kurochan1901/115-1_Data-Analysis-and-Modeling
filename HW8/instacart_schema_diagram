@@ -1,0 +1,83 @@
+digraph InstacartSchema {
+	nodesep=0.5 rankdir=LR ranksep=0.8 splines=ortho
+	node [fontname="Microsoft JhengHei" shape=plain]
+	edge [fontname="Microsoft JhengHei"]
+	orders [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>orders.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"order_id (PK)\">order_id (PK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"user_id\">user_id</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"eval_set\">eval_set</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"order_number\">order_number</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"order_dow\">order_dow</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"order_hour_of_day\">order_hour_of_day</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"days_since_prior_order\">days_since_prior_order</TD></TR>
+    </TABLE>
+    >
+    "]
+	order_products_prior [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>order_products__prior.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"order_id (FK)\">order_id (FK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"product_id (FK)\">product_id (FK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"add_to_cart_order\">add_to_cart_order</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"reordered\">reordered</TD></TR>
+    </TABLE>
+    >
+    "]
+	order_products_train [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>order_products__train.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"order_id (FK)\">order_id (FK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"product_id (FK)\">product_id (FK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"add_to_cart_order\">add_to_cart_order</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"reordered\">reordered</TD></TR>
+    </TABLE>
+    >
+    "]
+	products [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>products.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"product_id (PK)\">product_id (PK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"product_name\">product_name</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"aisle_id (FK)\">aisle_id (FK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"department_id (FK)\">department_id (FK)</TD></TR>
+    </TABLE>
+    >
+    "]
+	aisles [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>aisles.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"aisle_id (PK)\">aisle_id (PK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"aisle\">aisle</TD></TR>
+    </TABLE>
+    >
+    "]
+	departments [label="
+    <
+    <TABLE BORDER=\"1\" CELLBORDER=\"1\" CELLSPACING=\"0\" CELLPADDING=\"6\">
+        <TR>
+            <TD BGCOLOR=\"#4F81BD\">
+                <FONT COLOR=\"white\"><B>departments.csv</B></FONT>
+            </TD>
+        </TR>
+        <TR><TD ALIGN=\"LEFT\" PORT=\"department_id (PK)\">department_id (PK)</TD></TR><TR><TD ALIGN=\"LEFT\" PORT=\"department\">department</TD></TR>
+    </TABLE>
+    >
+    "]
+	order_products_prior -> orders [label=order_id]
+	order_products_train -> orders [label=order_id]
+	order_products_prior -> products [label=product_id]
+	order_products_train -> products [label=product_id]
+	products -> aisles [label=aisle_id]
+	products -> departments [label=department_id]
+}
